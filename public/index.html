@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-time Speech to Text</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-microphone"></i>
+                    <h1>Speech to Text</h1>
+                </div>
+                <div class="status-indicator">
+                    <div id="connection-status" class="status disconnected">
+                        <div class="status-dot"></div>
+                        <span>Disconnected</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <div class="control-panel">
+                <div class="recording-section">
+                    <button id="start-btn" class="control-btn start-btn">
+                        <i class="fas fa-microphone"></i>
+                        <span>Start Recording</span>
+                    </button>
+                    <button id="stop-btn" class="control-btn stop-btn" disabled>
+                        <i class="fas fa-stop"></i>
+                        <span>Stop Recording</span>
+                    </button>
+                    <button id="clear-btn" class="control-btn clear-btn">
+                        <i class="fas fa-trash"></i>
+                        <span>Clear Text</span>
+                    </button>
+                </div>
+
+                <div class="settings-section">
+                    <div class="setting-group">
+                        <label for="language-select">Language:</label>
+                        <select id="language-select">
+                            <option value="en-US">English (US)</option>
+                            <option value="en-GB">English (UK)</option>
+                            <option value="es-ES">Spanish</option>
+                            <option value="fr-FR">French</option>
+                            <option value="de-DE">German</option>
+                            <option value="it-IT">Italian</option>
+                            <option value="pt-BR">Portuguese (Brazil)</option>
+                            <option value="ja-JP">Japanese</option>
+                            <option value="ko-KR">Korean</option>
+                            <option value="zh-CN">Chinese (Simplified)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="transcript-container">
+                <div class="transcript-header">
+                    <h2>
+                        <i class="fas fa-file-alt"></i>
+                        Transcript
+                    </h2>
+                    <div class="transcript-actions">
+                        <button id="copy-btn" class="action-btn" title="Copy to clipboard">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                        <button id="download-btn" class="action-btn" title="Download as text">
+                            <i class="fas fa-download"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div id="transcript-area" class="transcript-content">
+                    <div class="placeholder">
+                        <i class="fas fa-microphone-slash"></i>
+                        <p>Click "Start Recording" to begin speech recognition</p>
+                        <small>Make sure to allow microphone access when prompted</small>
+                    </div>
+                </div>
+
+                <div id="interim-text" class="interim-transcript"></div>
+            </div>
+
+            <div class="audio-visualizer">
+                <canvas id="audio-canvas" width="400" height="100"></canvas>
+                <div class="volume-indicator">
+                    <div id="volume-bar" class="volume-bar"></div>
+                </div>
+            </div>
+        </main>
+
+        <div id="error-modal" class="modal hidden">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3><i class="fas fa-exclamation-triangle"></i> Error</h3>
+                    <button id="close-modal" class="close-btn">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <p id="error-message">An error occurred</p>
+                </div>
+                <div class="modal-footer">
+                    <button id="error-ok-btn" class="btn-primary">OK</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
