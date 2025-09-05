@@ -20,6 +20,7 @@ body {
 /* Header */
 header {
     background: rgba(255, 255, 255, 0.95);
+    -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
     border-radius: 16px;
     padding: 20px;
@@ -98,6 +99,7 @@ main {
 
 .control-panel {
     background: rgba(255, 255, 255, 0.95);
+    -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
     border-radius: 16px;
     padding: 30px;
@@ -204,6 +206,7 @@ main {
 /* Transcript Container */
 .transcript-container {
     background: rgba(255, 255, 255, 0.95);
+    -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
     border-radius: 16px;
     padding: 30px;
@@ -309,6 +312,7 @@ main {
 /* Audio Visualizer */
 .audio-visualizer {
     background: rgba(255, 255, 255, 0.95);
+    -webkit-backdrop-filter: blur(10px);
     backdrop-filter: blur(10px);
     border-radius: 16px;
     padding: 30px;
@@ -353,6 +357,7 @@ main {
     justify-content: center;
     align-items: center;
     z-index: 1000;
+    -webkit-backdrop-filter: blur(4px);
     backdrop-filter: blur(4px);
 }
 
